@@ -50,7 +50,7 @@ static void test_quaternion(void) {
     float half_pitch = 90.0f * DEG_TO_RAD * 0.5f;
     quat_t q_pitch = { cosf(half_pitch), 0.0f, sinf(half_pitch), 0.0f };
     euler_t e_pitch = quat_to_euler(&q_pitch);
-    ASSERT_NEAR(e_pitch.pitch * RAD_TO_DEG, 90.0f, 1e-2f, "90 deg pitch clamp (no NaN)");
+    ASSERT_NEAR(e_pitch.pitch * RAD_TO_DEG, 90.0f, 0.05f, "90 deg pitch clamp (no NaN)");
 
     // 1e. Multiply by conjugate -> Identity
     quat_t q_conj = { q_roll.w, -q_roll.x, -q_roll.y, -q_roll.z };

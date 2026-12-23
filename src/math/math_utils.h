@@ -7,7 +7,7 @@
 #define DEG_TO_RAD (M_PI_F/180.0f)
 #define RAD_TO_DEG (180.0f/M_PI_F)
 
-static inline float clampf(float value, float max_value, float min_value){
+static inline float clampf(float value, float min_value, float max_value){
     if(value > max_value) return max_value;
     else if(value < min_value) return min_value;
     else return value;
